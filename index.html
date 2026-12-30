@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>修圖提示詞選單 ｜ Cosplay 修圖室</title><style>*{box-sizing:border-box}
+:root{font-family:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color-scheme:light;--paper:#f6f5f0;--page:#fffefa;--ink:#152d2c;--muted:#506765;--teal:#11665a;--deep:#103e3b;--line:#d6ded8;--pale:#e4eee7;--accent:#963c23;--chalk:#eaf7f1;--focus:#c45a2a}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.62;margin:0}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:none;border:0;font-weight:600;border-radius:5px;padding:8px 12px}button:hover:not(:disabled){background-color:var(--pale);color:var(--deep)}button:disabled{cursor:default;opacity:.65}a{color:var(--teal);text-underline-offset:4px}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:1.15rem;letter-spacing:.03em}h2{font-size:1.65rem;line-height:1.38;letter-spacing:-.02em}h3{font-size:1rem}.small,small{color:var(--muted);font-size:.86rem}code,.index,.brand,.step{font-family:Consolas,"Cascadia Mono",monospace;font-size:.85rem;letter-spacing:.04em}code{overflow-wrap:anywhere}header{background:var(--deep);color:#fff}header>div{max-width:1500px;margin:auto;padding:16px 28px;display:flex;align-items:center;gap:16px}.mark{width:36px;flex:none;color:#fff0c7}.brand{font-size:.76rem;color:#b9ddd2;letter-spacing:.14em}.top-right{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.89rem}.top-right a{color:#eaf9f2}.offline{color:#c6e2d9;white-space:nowrap}.offline::before{content:"";display:inline-block;background:#bdd579;width:8px;height:8px;border-radius:50%;margin-right:7px}.frame{display:grid;grid-template-columns:minmax(245px,292px) minmax(0,1fr);max-width:1500px;margin:auto}aside{background:var(--page);border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 80px);height:calc(100dvh - 80px)}.find{padding:20px 18px 12px}.find input,input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid #99aea7;border-radius:5px;background:#fff;line-height:1.6}textarea{resize:vertical;display:block;min-height:5rem}.cats{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0 18px 16px}.cats button{border:1px solid var(--line);font-size:.9rem;padding:7px 3px;font-weight:500;min-height:40px}.cats button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep);font-weight:700}.count{font-size:.8rem;letter-spacing:.03em;color:var(--muted);padding:9px 20px;border-block:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.count button{padding:0 4px;color:var(--teal)}.count button:disabled{visibility:hidden}nav{padding:8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b0c2bc transparent;min-height:0}.row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:.92rem;min-height:43px;font-weight:500;word-break:break-word}.index{color:var(--muted);font-size:.76rem}.row[aria-current=true]{background:var(--pale);font-weight:700;color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}.row[aria-current=true] .index{color:var(--teal)}.faved{color:var(--accent);margin-left:auto}.empty{padding:20px 16px}.work{min-width:0;padding:30px clamp(20px,3vw,44px) 48px}.path{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}.kicker .index{background:var(--deep);color:#fff;padding:2px 7px;border-radius:3px}.fav{color:var(--teal);border:1px solid #adc4b8;background:var(--page);padding:6px 12px;font-size:.875rem}.fav[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 22px;font-size:.85rem;color:var(--muted)}.tag{padding:2px 8px;font-size:.8rem;background:#eee9dc;color:#684311;border-radius:3px;font-weight:600}.tag.demo{color:var(--deep);background:#d4ebdf}.panel{background:var(--page);border:1px solid var(--line);border-radius:8px;min-width:0}.twocol{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}.fields{padding:22px 24px;display:grid;gap:21px}.step{color:var(--accent);margin-right:9px;font-weight:bold}.fields label,.label{display:block;font-weight:bold;margin-bottom:7px}.fields input::placeholder,textarea::placeholder{color:#647570}.headrow,.labelrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.labelrow button{padding:0 0 6px;color:var(--teal);font-size:.84rem}.note{padding:10px 14px;border-left:3px solid #84a99a;background:#f2f6f2;font-size:.93rem;margin-top:8px}.pair{display:flex;gap:10px}.pair>div{flex:1;min-width:0}.pair label{font-size:.88rem}.result{background:var(--deep);color:var(--chalk);padding:22px 24px;border-radius:8px}.result h3{font-size:1.1rem}.switch{display:flex;gap:3px;background:#092e2c;border-radius:5px;padding:3px}.switch button{font-size:.82rem;padding:6px 10px;color:#c1e2d8;font-weight:500}.switch button[aria-pressed=true]{background:#edf7eb;color:#174843;font-weight:700}.result textarea{margin:16px 0 12px;min-height:240px;line-height:1.86;border:1px solid #67918b;padding:14px;background:#0b3331;color:#fffef9;scrollbar-color:#76a09a transparent}.copy{width:100%;color:#173532;background:#e4eda9;min-height:46px}.copy:hover:not(:disabled){background:#fcffdd;color:#102d22}.result .small,.result small{color:#cde5dc}.result code{display:block;margin:12px 0 0}.status{min-height:24px;margin:7px 0 0;font-size:.85rem;color:#fbf1cd}.check{margin:22px 0 0;border-top:1px solid var(--line);padding:18px 0 0}.check h3{color:var(--teal);margin-bottom:5px}.check p{font-size:.94rem}.help{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}.help summary{cursor:pointer;font-weight:600;color:var(--teal)}.help p{margin:9px 0;max-width:82ch;font-size:.9rem}.mobile{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}noscript{display:block;padding:24px}#message{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:1070px){.frame{grid-template-columns:254px minmax(0,1fr)}.work{padding:24px 20px 36px}.twocol{gap:14px}.fields,.result{padding:18px 16px}.result textarea{min-height:280px}.pair{flex-direction:column}.top-right{gap:12px}}
+@media(max-width:922px){.twocol{grid-template-columns:1fr}.pair{flex-direction:row}.result textarea{min-height:195px}.top-right .offline{display:none}.work{padding:20px}.fields{gap:17px}}
+@media(max-width:670px){header>div{padding:13px 16px;gap:10px}.mark{width:29px}h1{font-size:1rem}.brand{font-size:.66rem}.top-right{font-size:.8rem}.top-right .guide{display:none}.frame{display:block}aside{height:auto;border:0;border-bottom:1px solid var(--line);position:static}.mobile{display:block}.browse{width:100%;padding:12px 16px;text-align:left;color:var(--teal);display:flex;justify-content:space-between;gap:8px}.browse:after{content:"＋"}.browse[aria-expanded=true]:after{content:"－"}.cats{grid-template-columns:repeat(4,1fr);padding:0 12px 12px}.cats button{font-size:.82rem;min-height:43px}.find{padding:0 12px 10px}nav{max-height:37vh}aside.closed .hideSmall{display:none}.work{padding:15px 14px 28px}.meta{margin:9px 0 16px}.fields,.result{padding:16px}h2{font-size:1.4rem}.result textarea{min-height:220px}.path{margin-bottom:9px}.fav{padding:6px 8px}}
+@media(max-width:390px){.top-right{display:none}.cats{grid-template-columns:repeat(2,1fr)}.pair{flex-direction:column}.kicker{gap:6px}.fields,.result{padding:14px}.work{padding-inline:10px}.mark{width:26px}h2{font-size:1.28rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}.switch{max-width:100%;flex-wrap:wrap}.switch button{flex:1 0 auto;min-height:38px}
+@media(max-width:1280px){.headrow .switch{flex-basis:100%}}
+@media(max-width:370px){.switch button{padding-inline:6px}}
+</style></head><body>
+<noscript>這個離線工具需要啟用 JavaScript，也可以打開同一資料夾的「使用指南.md」查看配方。</noscript>
+<header><div><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.15" aria-hidden="true"><circle cx="20" cy="20" r="17.8"/><path d="m10 5 15 8.7M3 23 18 14M16 37v-17M30 35l-15-8.7M37 17l-15 9M24 3v17"/></svg><div><div class="brand">COSPLAY / PHOTO LAB</div><h1>修圖提示詞選單</h1></div><div class="top-right"><span class="offline">離線使用</span><a href="mask.html">局部回貼 ↗</a><a class="guide" href="guide.html">使用指南</a></div></div></header><div class="frame">
+<aside class="closed" id="sidebar">
+<button id="browse" class="mobile browse" aria-controls="catalogue" aria-expanded="false">選擇修圖功能</button>
+<div class="hideSmall find"><label for="search" class="sr">搜尋名稱、模式、物件或操作</label><input id="search" type="search" placeholder="搜尋假髮、移除、厚塗…" autocomplete="off"></div>
+<div id="cats" class="hideSmall cats" role="group" aria-label="篩選操作分類"></div>
+<div class="hideSmall count"><span id="count" role="status"></span><button id="clear" disabled>清除篩選</button></div>
+<nav id="catalogue" class="hideSmall" aria-label="修圖操作清單"></nav>
+</aside>
+<main class="work">
+<div class="path"><div class="kicker"><span class="index" id="key"></span><span id="kind"></span><span aria-hidden="true">/</span><span id="serial"></span></div>
+<button id="star" class="fav" aria-pressed="false">☆ 收藏</button></div>
+<h2 id="title" tabindex="-1"></h2>
+<div class="meta"><span id="source" class="tag"></span><span id="time"></span><span id="message" role="status"></span></div>
+<div class="twocol">
+<div class="panel fields">
+<div><h3><span class="step">01</span>準備素材</h3><p id="ref" class="note"></p><p class="small" id="mask"></p></div>
+<div><div class="labelrow"><label for="target"><span class="step">02</span>修改內容</label><button id="reset">還原範例</button></div>
+<textarea rows="3" id="target" maxlength="1500" aria-describedby="targetHint"></textarea>
+<small id="targetHint">可直接改寫範例。方向以畫面左右為準。</small></div>
+<div id="options" hidden>
+<div class="pair">
+<div id="motionWrap" hidden><label for="motion">飄動模式</label><select id="motion"><option value="auto">自動判斷</option><option value="guide">依圖 2 引導線</option></select></div>
+<div id="paintWrap" hidden><label for="paint">厚塗風格</label><select id="paint"><option value="">按描述</option><option value="保留皮膚微紋理、實拍感與光影細節。">寫實輕修</option><option value="加強明暗分組，柔化細小色斑，保留原眼妝。">柔化明暗</option><option value="明顯的厚塗過渡及塊面關係，保留真實骨相。">明顯厚塗</option></select></div>
+<div id="directionWrap" hidden><label for="direction">飄向</label><select id="direction"><option value="">按描述</option><option value="自然">自然</option><option value="左">畫面左方</option><option value="右">畫面右方</option></select></div>
+<div id="fxWrap" hidden><label for="fx">交付方式</label><select id="fx"><option value="photo">完整照片</option><option value="layer">獨立透明特效層</option></select></div>
+<div id="frameWrap" hidden><label for="mode">修補方法</label><select id="mode"><option value="mask">在原照上回貼</option><option value="edge">只生成接縫修補</option></select></div>
+</div></div>
+<div><label for="extra"><span class="step">03</span>補充要求 <small>選填</small></label>
+<textarea id="extra" rows="2" maxlength="1500" placeholder="例如保留原瀏海、指甲顏色和金色飾紋"></textarea>
+</div>
+</div>
+<div>
+<section class="result" aria-label="輸出">
+<div class="headrow"><h3 id="outLabel">提示詞</h3><div class="switch" role="group" aria-label="輸出格式"><button id="plain" aria-pressed="true">通用</button><button id="codex" aria-pressed="false">Codex</button><button id="antigravity" aria-pressed="false">Antigravity</button></div></div>
+<code id="skill"></code>
+<textarea id="out" aria-labelledby="outLabel" rows="8" readonly spellcheck="false"></textarea>
+<button id="copy" class="copy">複製提示詞</button><p class="status" id="status" role="status"></p>
+<small id="hint"></small>
+</section>
+<div class="check"><h3>出圖後檢查</h3><p id="qc"></p></div>
+</div></div>
+<div class="help"><p>想試試開拓者的星軌效果？<button id="demo" type="button">開啟 E06 星軌躍遷</button></p><p>已有原照與生成結果？用<a href="mask.html">局部回貼工具</a>只保留指定區域的修圖。</p>
+<details><summary>怎樣用這些配方？</summary>
+<p>「通用」會輸出可貼到 GPT Image 或其他圖像編輯模型的文字。按「準備素材」的次序附圖，在模型支援的情況下圈選範圍。「Codex」用 $ 呼叫技能，「Antigravity」用 / 呼叫技能。請先在相應工具安裝所選技能。這個頁面只編寫提示詞，不會自行生成或上載圖片。</p>
+<p>影片標示分為實際操作示範、畫面可見的選單名稱、按模糊或截斷按鈕推定的功能，以及自行設計的延伸配方。「套件新作」是本套件的獨立示範。時間點供核對來源，延伸項目的時間對應分類或相關步驟。生成結果取決於模型。</p>
+<p>收藏只在此瀏覽器保存配方代號。自訂文字會在切換配方時暫存於本頁，關閉或重新整理就會清除。如需留底，請複製提示詞。</p>
+<p><a href="guide.html">閱讀使用指南及影片對照</a></p></details></div>
+</main></div>
+<script id="recipes" type="application/json">{"groups":[{"key":"p","name":"cosplay-portrait-retouch","title":"人像功能","summary":"局部精修、厚塗、假髮飄動、服裝遷移和衣襬引導，保留本人特徵。","start":"只輕修臉頰反光，保留妝容和膚質。","desc":"Retouch a cosplay portrait, wig or costume locally. Use for 人像精修、厚塗 V2、快速 COS 厚塗、頭髮飄動、打底修復、服裝遷移、皮膚光澤、胸部調整、衣服飄動 or a prompt for these edits. Preserve the photographed person and intentional styling."},{"key":"f","name":"cosplay-frame-edit","title":"畫面調整","summary":"清理路人、轉換背景、擴圖、改變動作或打光，保持鏡頭與透視。","start":"移除畫面邊緣的路人，接回地磚線條，保留主角。","desc":"Adjust the composition or surroundings of an existing cosplay photograph. Use for 移除雜物、清空環境、背景替換、純色背景、雪景、擴圖、打光、材質高清、深度、真實感、FUFU、動作遷移、面部遷移, including inpainting or prompt-only requests."},{"key":"c","name":"cosplay-image-composite","title":"圖像合成","summary":"提取假髮與道具、平面素材寫實化、溶圖打光、竹林置景和地台合成。","start":"保持人物及動作，在背景加竹林、石板和積水，配合原光。","desc":"Extract and combine visual references with a cosplay photograph. Use for 提取物品、假髮提取與融合、道具合成、2D 轉 3D 全能版或半合成、溶圖 V2、溶圖打光、置景合成、地台 or 手辦台. Produce a photo edit, isolated asset or prompt, not a mesh."},{"key":"u","name":"cosplay-image-upscale","title":"圖像放大","summary":"洗圖去壓縮痕跡、保守放大和細節還原，核對像素尺寸與五官。","start":"把原圖按比例放大兩倍，保留臉部和服裝上的細字。","desc":"Prepare a finished cosplay photograph for larger output or restoration. Use for 洗圖、細節還原放大、高清放大、超解像、去壓縮痕跡 or prompts for restoration. Distinguish exact pixel dimensions from plausible texture reconstruction."},{"key":"b","name":"cosplay-basic-edit","title":"基礎功能","summary":"校正白平衡和曝光、修整選區接縫、調整色調，保護原有角色配色。","start":"只校正膚色偏綠和高光，不重畫人物細節。","desc":"Make restrained technical corrections to an existing cosplay photo. Use for 白平衡、曝光、參考調色、選區回貼、圖層遮罩、接縫修補 or a mask workflow that restores the source outside local edits. Keep colour-only operations distinct from repainting."},{"key":"e","name":"cosplay-photo-effects","title":"一鍵特效","summary":"為靜態 Cosplay 照片加粒子、能量光、霧、落葉或雨絲，控制前後遮擋。","start":"由道具尖端往畫面右上加一道窄光軌，避開臉部。","desc":"Design still-image effects for a cosplay photograph. Use for 一鍵特效、粒子火花、能量光軌、薄霧、雨絲、風中碎片、特效圖層、開拓者、星軌躍遷、stellar-warp or named VFX prompts. Preserve the original performance and prop geometry."}],"ops":[{"group":"p","num":"P01","id":"portrait-polish","title":"人像精修","ev":"示範","time":"10:20–12:05","refs":"原照","example":"鼻樑、鼻尖和兩側上頰的閃燈反光","doit":"稍微壓低◆，把過亮處過渡到相鄰膚色。保留正常高光、毛孔、皮膚起伏、痣、原有妝容及美瞳細節。不要改臉型或磨成瓷面。","mask":"小範圍框入亮斑和一圈正常皮膚，避開眼線、嘴唇、鼻孔及髮線。","qc":"切換前後圖，對齊眼角、鼻翼及嘴角。確認妝容沒變、亮斑仍有層次。"},{"group":"p","num":"P02","id":"heavy-paint","title":"厚塗 V2","ev":"示範","time":"02:18–05:15、13:05–16:30","refs":"原照","example":"臉頰、下顎和頸側","doit":"只在◆做偏寫實的厚塗修飾。沿原有骨相組織大塊明暗，柔化零散色斑，保留陰影邊緣、高光落點和細微膚紋。眼妝、睫毛及髮絲保持實拍細節。","mask":"按臉、頸、鎖骨等部位分區。裁小圖時連帶周圍明暗一起交給模型，回貼時只露出皮膚。","qc":"遠看立體、近看仍有質感。留意下顎與頸部是否有兩種膚色及假髮硬邊。"},{"group":"p","num":"P03","id":"wig-motion","title":"頭髮飄動","ev":"選單","time":"02:18、45:05","refs":"原照","example":"讓肩後長髮向畫面左後方揚起，髮尾略微向下","doit":"製作微風吹過的靜態髮型，◆。順著髮根向髮梢漸增位移，讓髮束有重量及前後層次。保留髮際、頭圍、瀏海、髮飾、染色分界和眼睛。","mask":"包括會移動的髮束、原髮尾後方及新落點。保護髮根與臉。","qc":"舊髮尾沒有殘影，髮束連到正確髮根，與耳朵、肩膀的遮擋合理。"},{"group":"p","num":"P04","id":"quick-cos-paint","title":"快速 COS 厚塗","ev":"選單","time":"44:46–45:05","refs":"原照","example":"臉、頸部與可見手臂","doit":"為◆做一次一致的輕度厚塗。整理明暗大面與膚色過渡，留下皮膚和妝面細節，維持現場照片的光線與立體感。保留角色原本的妝髮、服裝和配件。","mask":"同時選取可見皮膚，保護頭飾、手套和衣服。各部分受光不同時改用分區厚塗。","qc":"確認各區膚色連貫，避免全圖插畫化、手指變形或服裝改款。"},{"group":"p","num":"P05","id":"hosiery-repair","title":"打底修復","ev":"選單","time":"44:46","refs":"原照","example":"打底襪膝側的一小段勾紗和不均色塊","doit":"只修復◆。從相鄰布面延續原有織紋、厚度、透光率和彈性拉伸。保留內搭的覆蓋、接縫及原本設計，不增減衣物。","mask":"選取受損織物和少量完整織紋。避開膚色交界和刻意破損的造型。","qc":"核對覆蓋度、左右布料密度、關節彎曲與襪口形狀。"},{"group":"p","num":"P06","id":"outfit-transfer","title":"服裝遷移","ev":"選單","time":"44:46","refs":"原照＋服裝參考","example":"外套的立領、袖口及金色滾邊","doit":"圖 2 只提供服裝設計。把圖 2 的◆穿到圖 1 的原人物身上。順應原姿勢、布料重力、肩寬與遮擋重建折線，忠實保留款式、顏色與徽記。不要借用參考人物的臉、身形、動作或背景。","mask":"選取待換服裝及必要的輪廓外沿，遮住臉、手、髮絲和拿著的物件。","qc":"逐一核對領口、袖口、扣件數量、徽章方向和手在衣服前後的位置。"},{"group":"p","num":"P07","id":"skin-sheen","title":"皮膚抹油／光澤","ev":"推定","time":"16:10、41:30","refs":"原照","example":"前臂受光面和肩頭","doit":"只在◆加淡而柔的潤澤反光。按現有主光和皮膚曲面分佈，讓反光自然收窄，保留膚色與毛孔。服裝、頭髮與背景維持原有乾濕狀態。","mask":"只圈選指定皮膚的受光面，保留高光附近的正常膚色作過渡。","qc":"排除死白亮斑、塑膠感、過曝和方向矛盾的高光。"},{"group":"p","num":"P08","id":"costume-contour","title":"胸部調整／服裝合身","ev":"選單","time":"16:10、41:30","refs":"原照","example":"胸甲左側翹起的邊緣，讓它貼合原來的衣服輪廓","doit":"微調◆。延續原剪裁、襯墊曲面、鎧甲結構和接縫位置，維持服裝遮蔽度及自然比例。只處理已指明的輪廓，保持姿勢和背景線條。","mask":"限於指定胸線、盔甲或服裝接縫。區分要修的服裝與身形，不自行改動未指明的部位。","qc":"檢查繃帶、圖案和衣襟是否連續，背景有沒有被拉彎。"},{"group":"p","num":"P09","id":"cloth-motion","title":"衣服飄動","ev":"示範","time":"41:29–42:50","refs":"原照，可加引導圖","example":"讓披風從肩扣向畫面左側揚起，末端自然下垂","doit":"在這張靜態照片裡，◆。若附圖 2，僅沿引導線路徑調整衣料，成圖去除引導線。沿固定點傳遞風力，保留布料厚度、內襯、滾邊、印花和重力折線。重建原位置露出的背景，保留原頭部、姿勢、手與道具。","mask":"選取自由衣片、舊輪廓和飄動所需空間，保護扣帶與腰部。可用原圖副本畫引導線。","qc":"檢查每條滾邊只有一份，固定點不漂浮，方向與圖中其他受風物件協調。"},{"group":"f","num":"F01","id":"remove-distraction","title":"移除","ev":"示範","time":"16:45–19:35","refs":"原照","example":"畫面右側伸入鏡頭的路人手臂及相關投影","doit":"移除◆。只補回原本應該連續的背景，對齊地板透視線、景深、顆粒與明暗。保留主角全部手指、道具尖端、服裝邊緣和其他未指定的人。","mask":"選取干擾物連同其影子、倒影及細小殘邊。背景有規律結構時給模型全幅作上下文。","qc":"檢查沒有殘肢、鏡像、重複路人或斷裂線條。不要讓去雜物變成換場景。"},{"group":"f","num":"F02","id":"fufu-insert","title":"FUFU 加玩偶","ev":"推定","time":"17:30、29:35","refs":"原照，可加玩偶參考","example":"在人物腳旁放一隻巴掌大的同款角色布偶，朝向鏡頭","doit":"◆。布偶有短絨、刺繡五官、布料接縫和輕微受壓的底部。若附圖 2，只用其玩偶設計。按地面透視、近旁物體和光線補上接觸影，保持真人及服裝不變。","mask":"給布偶本體、承托面和短投影留位置。避免覆蓋手指或角色的標誌配件。","qc":"確認數量、比例和接觸點，排除懸空、比例失真或多生一個真人。"},{"group":"f","num":"F03","id":"solid-backdrop","title":"一鍵純色背景","ev":"推定","time":"17:21–17:30","refs":"原照","example":"低飽和霧藍色無縫攝影棚背景","doit":"把原背景換成◆。色面乾淨連續，保留必要接地影和淡淡的棚拍明暗過渡，不加文字、道具、地平線或圖案。細髮、蕾絲孔和半透明配件自然透出新底色。","mask":"選取背景及髮絲之間的空隙，保護完整人物剪影。需要準確色碼可用純色圖層配合遮罩。","qc":"檢查輪廓有沒有舊背景溢色，指定純色取樣要均勻。"},{"group":"f","num":"F04","id":"pose-transfer","title":"動作遷移","ev":"選單","time":"17:30","refs":"原照＋姿勢參考","example":"上半身轉向及雙手位置，腳部仍在原位置","doit":"只借圖 2 的◆，套用在圖 1 的人物身上。保留圖 1 的臉、角色設計、身材比例、鏡頭和環境，按新動作重建被遮擋區、關節、衣褶、握持與承重，避免借用圖 2 的服裝或背景。","mask":"涵蓋將移動的舊、新輪廓和相關投影。先確認兩張圖的左右有沒有鏡像。","qc":"逐一核對左右手、手指數量、手肘方向、雙腳承重、道具位置及頭身比例。"},{"group":"f","num":"F05","id":"outpaint","title":"擴圖","ev":"選單","time":"17:30","refs":"原照","example":"維持高度，等量向左右延伸至 16:9","doit":"擴大畫布，◆。保持原圖區域的位置、比例和攝影機角度，只在新畫布與極窄接縫延續場景。依原有消失點、光向、景深和顆粒延展，不拉伸人物、不複製角色。","mask":"先定最終比例和延伸方向。編輯區限新增部分，若需精確保留，將原圖按原像素位置放回上層。","qc":"檢查新增方向、實際尺寸、人物大小、地面線條、地平線和四邊接縫。"},{"group":"f","num":"F06","id":"photo-relight","title":"攝影打光","ev":"選單","time":"17:30","refs":"原照","example":"畫面左上方的大面積柔和主光，右後方一線微暖輪廓光","doit":"以◆重新打光。按原有臉部骨相、髮絲走向、布料和金屬各自的反射性質調整。保留皮膚質感與場景細節，讓眼神光、鼻影、衣褶投影及地面光影相互吻合。","mask":"提供全圖判讀光向。若只改人物，保留背景亮度並限制環境反射。","qc":"確認陰影數量與光源相符，沒有無來源輪廓光或變色的服裝。"},{"group":"f","num":"F07","id":"material-detail","title":"材質高清","ev":"選單","time":"17:30","refs":"原照，可加材質參考","example":"袖口布料的細織紋與金色滾邊的纖維","doit":"只為◆恢復可見的細微層次。依原有透視和褶皺方向延展，保持縫線、配色、徽章、文字和輪廓。若附圖 2，只借用對應材質。看不清的字或圖案維持原狀。","mask":"選區含相鄰完好材質，避開圖案外框、扣件及皮膚。","qc":"以 100% 檢查紋理比例、摩爾紋、假文字及過銳邊緣。"},{"group":"f","num":"F08","id":"depth","title":"深度／景深","ev":"推定","time":"17:20、21:08","refs":"原照","example":"眼睛和道具前端清晰，身後人群逐級柔化","doit":"按真實前後距離調整景深，◆。保留焦平面上原有紋理，讓散景隨距離逐漸增大。以髮絲、道具孔洞及半透明布料的實際遮擋處理邊界。","mask":"以不同距離分層，避免只沿人物剪影模糊。若指定深度圖，改交獨立灰階資料圖。","qc":"檢查同距離物件清晰度和髮絲漏光。灰階圖需註明近白遠黑或相反約定。"},{"group":"f","num":"F08","id":"depth-map","title":"深度 · 灰階深度圖","ev":"延伸","time":"21:08","refs":"原照","example":"近處白、遠處黑，人物、手持道具、地面和背景分出連續距離","doit":"根據原圖只製作一張同構圖的灰階相對深度圖。◆。用平滑灰階表示相機至物件的相對距離。物件邊緣要對齊原輪廓，前後遮擋處有清晰階差，同一平面平滑過渡。不要加入顏色、材質紋理、明暗投影、字幕或圖例。","mask":"以全圖為輸入。若有可用的專用深度估計器可優先採用。明確近遠極性，輸出為估算。","qc":"比較手指、道具和髮絲的前後順序。白衣不能因為較亮就自動表示較近。此圖不提供實際量距。"},{"group":"f","num":"F09","id":"clear-environment","title":"清空環境","ev":"選單","time":"17:20、21:08","refs":"原照","example":"身後所有路人及相應投影，保留前景全部同行角色與原場地設施","doit":"清除◆。留下原有牆身、地面、街景和主角，延續被遮掉的結構、倒影和遠近光影。保持同一地點和拍攝角度，不新增景物。","mask":"選取背景干擾物和投影。大面積分遠近層修，保護主角、腳底影及同行角色。","qc":"與原圖對照，原地標及相機位置仍可辨認，沒留下人影和重複填充。"},{"group":"f","num":"F10","id":"realism","title":"真實質感增強","ev":"推定","time":"17:20、21:08","refs":"原照","example":"假髮反光、胸甲金屬和人造皮革","doit":"改善◆的攝影真實感。按現場光線補足合理的材質粗糙度、細微反射、接觸影和原有顆粒。保留設計、原有磨損、輪廓及色相。不要改動人物五官。","mask":"指定看起來過度平滑或像貼圖的區域。對照同一光線下的真實材質。","qc":"檢查反射、暗部和景深一致，避免過度銳化、油亮或憑空新增紋樣。"},{"group":"f","num":"F11","id":"replace-background","title":"背景替換","ev":"選單","time":"17:15","refs":"原照，可加場景參考","example":"入夜後的遊樂園，遠處幾盞暖色燈泡形成柔和散景","doit":"只把原背景換成◆。若附圖 2，借用其環境與色調，忽略其中人物。匹配原相機傾角、視線高度、光向和景深，保持主角、手勢、髮飾、服裝和道具原有位置與大小。","mask":"選取背景及配件間空隙。把髮絲、透明布料、地面接觸影分開檢查。","qc":"檢查邊緣沒有剪貼光圈，原背景沒有穿過主角，場景透視正確。"},{"group":"f","num":"F12","id":"snow-scene","title":"雪景","ev":"選單","time":"17:15","refs":"原照","example":"地面與樹枝薄薄積雪，人物身後有稀疏小雪","doit":"將原地點轉為冬日雪景，◆。落雪按前後距離呈現不同清晰度，積雪只停在合適的受力表面。保留景物結構及服裝色彩，雪光不漂白膚色，雪花避開五官。","mask":"背景、地面和空氣分層。保護臉、假髮與道具，除非特別要求積雪。","qc":"檢查腳印和接觸影，雪的方向一致，沒有均勻貼紙感或高光爆白。"},{"group":"f","num":"F13","id":"face-transfer","title":"面部遷移","ev":"選單","time":"17:09–17:15","refs":"底圖＋面部參考","example":"眼神與微笑，保留圖 1 人物身份","doit":"圖 1 是人物和造型底圖。只按要求將圖 2 的面部特徵套到圖 1，範圍為◆。依圖 1 的頭部角度、透視、光線和色溫重新貼合。保留未指定的臉部特徵、妝容、髮線、耳朵和頸部。","mask":"先分清同一人的表情修復與指定的面部替換。只選涉及的臉部，保護頭髮及遮住臉的手和道具。","qc":"核對要求保留的身份、瞳孔方向、嘴角、輪廓與頸部色差，確認沒有誤用整個參考頭部。"},{"group":"c","num":"C01","id":"full-photoreal-composite","title":"2D 轉 3D · 全能版","ev":"示範","time":"26:12–28:40、35:40–40:15","refs":"底圖＋素材參考或已擺位草圖","example":"參考圖中的彩色小道具，放在畫面右下的地面上，約鞋子高度","doit":"把◆轉成在圖 1 現場拍攝的立體實物。忠實沿用素材輪廓、配色、部件數量及擺位。讓表面轉折、反射、透視、遮擋、接觸影和底噪符合圖 1。保留本人與現場照片質感。只交單張照片。","mask":"用擺位稿或文字錨定大小和接觸面。圈入素材、必要陰影及與前景相交的地方。","qc":"對照輪廓、部件、實際落點、明暗與焦距。檢查沒有把參考圖背景或遊戲介面帶入。"},{"group":"c","num":"C01","id":"wig-fit","title":"全能版 · 假髮融合","ev":"示範","time":"23:55–28:40","refs":"原照＋髮型素材","example":"保留原瀏海和髮際，只改側髮與後髮，左側髮束在肩前，右側長髮在肩後","doit":"只將圖 2 的髮型、配色與髮束結構套到圖 1。依圖 1 原髮際、頭圍與耳朵位置對齊，◆。將平面素材還原為有纖維分束、柔和反光和投影的實拍假髮。維持眼妝、眉眼距離、臉型、頭飾與姿勢。","mask":"先對齊髮際和頭頂，再按肩前、肩後分層。只露出新假髮與必要的髮絲陰影。","qc":"對照顱頂高度、分線、耳朵和眉眼。髮梢沒有殘影，髮飾未消失，肩前後的髮束合理。"},{"group":"c","num":"C01","id":"prop-fit","title":"全能版 · 道具落地","ev":"示範","time":"35:40–40:15","refs":"原照＋道具參考","example":"圖 1 人物右側的地磚接縫上，高度約到小腿一半","doit":"將圖 2 的道具完整放在◆。只取主物件，捨棄參考圖的邊框與介面。按圖 1 地面消失點旋轉及縮放，保留道具形狀和塗裝。接觸處加短深暗部，向背光側延展柔影，保留合理遮擋。","mask":"先對地面或承托點粗擺。圈入物件及其投影，不影響鞋、腿或前景。","qc":"核對高度參照、底面角度、暗部和接觸影。將受力點放大，避免底部懸空或插進地面。"},{"group":"c","num":"C02","id":"partial-photoreal-composite","title":"2D 轉 3D · 半合成","ev":"選單","time":"21:11、26:12","refs":"原照＋局部素材","example":"手中法杖頂端的寶石，維持原有金屬托架","doit":"只將圖 2 的設計寫實化到圖 1 的◆。限制於指定部分，讓新材質順應既有透視、原光、接縫和遮擋。保留周邊實拍構造與原有細節。","mask":"沿接合部畫小遮罩，包括少量周圍邊界供對光。保護握把、手指和既有裝飾。","qc":"放大檢查接合線、物件相對比例與投影。真人及道具其餘部分無重畫。"},{"group":"c","num":"C03","id":"extract-asset","title":"提取物品 · 物件","ev":"選單","time":"21:21","refs":"素材原圖","example":"畫面中央的星形髮飾及所屬緞帶","doit":"只提取◆，維持原角度、比例、表面和內部孔洞。去除人物、背景和不屬於它的零件，保留自然邊緣。輸出有真實透明通道的單件素材，四周留少量空間。","mask":"連同細扣、內孔及必要的透明零件一起勾選。檢查遮擋處，未知細節不要當原物還原。","qc":"黑白底各看一次，確認沒有假棋盤格、白邊、裁斷、缺孔及多餘背景。"},{"group":"c","num":"C03","id":"extract-tail","title":"提取物品 · 尾巴","ev":"選單","time":"21:21","refs":"素材原圖","example":"從腰後延伸至畫面左側的整條尾巴","doit":"沿連接處到尾尖完整提取◆，保留弧度、色帶、鬆散毛尖和原本的纖維方向。移走身體、服裝與背景，保留可接回的根部，輸出透明素材。","mask":"從尾根追至尾尖。細毛與大輪廓分開，排除衣襬及長髮。","qc":"檢查尾根、毛尖、色帶次序、透明邊及尾巴數量。"},{"group":"c","num":"C03","id":"extract-hair","title":"提取物品 · 頭髮","ev":"示範","time":"21:20–23:30","refs":"髮型素材原圖","example":"整頂假髮，包括瀏海、側髮、髮髻和長髮尾","doit":"只提取◆。保留原角色的髮型設計、視角、輪廓、分束、漸變和自然髮絲空隙。移除臉、皮膚、身體、衣服與背景。讓臉部開口透明，輸出可疊在真人原照上的獨立髮型素材。","mask":"單獨使用髮型參考。按需要保留髮飾，區分額前與後髮。","qc":"確認額頭開口與髮絲空隙透明，沒有來源五官、白色頭模或背景污染。"},{"group":"c","num":"C03","id":"extract-environment","title":"提取物品 · 環境去人","ev":"選單","time":"21:21","refs":"場景原照","example":"包括主角在內的全部人物、隨身道具和投影","doit":"移除◆，製作同視角的乾淨場景底圖。沿建築、地面、植被、光影和倒影接回原本被遮住的區域。保持相機位置、空間比例、顆粒和原景深。交付完整不透明背景。","mask":"包含要移去的人及其投影和鏡中倒影。保留仍屬於場景的物件。","qc":"檢查沒有殘影，背景線條能連接，原人物位置已填滿。被擋住的部分是合理推補。"},{"group":"c","num":"C03","id":"extract-weapon","title":"提取物品 · 武器道具","ev":"選單","time":"21:21","refs":"道具素材原圖","example":"手中的整把角色道具劍，包括劍柄、護手和吊飾","doit":"只提取◆，保持原造型、長寬比、刃線、花紋和塗裝。排除手、身體及背景，保留物件內孔和細繩。輸出四周有留白的透明道具素材。","mask":"檢查尖端、護手與指縫。標出被遮住的區域，不自行杜撰字紋。","qc":"核對尖端完整、軸線連續、沒有手指殘留，透明區正確。"},{"group":"c","num":"C04","id":"blend-insert","title":"溶圖 V2","ev":"選單","time":"21:11、26:12","refs":"已擺位合成稿，可加乾淨原照","example":"肩膀旁假髮邊緣與衣領的接縫","doit":"以圖 1 現有合成位置為準，只融合◆。消除底色污染、剪貼硬邊和色差，按原照片配對焦平面、顆粒、接觸影與前後遮擋。若附圖 2，只作未受遮擋的原照參考。","mask":"用窄帶跨越接縫，保護已正確的內部。需要時將前後遮擋分開修。","qc":"檢查髮絲或透明材質沒有光圈，輪廓未縮水，物件位置未變。"},{"group":"c","num":"C05","id":"relight-insert","title":"溶圖打光","ev":"選單","time":"21:11、26:12","refs":"已擺位合成稿","example":"剛加入的道具及其下方地面","doit":"重新匹配◆的受光。依原人物的高光與陰影決定主光方向、軟硬、亮度和色溫，補上近處環境反射與接觸影。維持原人物曝光和場景其餘區域。","mask":"選中素材和必要的投影、反射面，保留場景作光源參考。","qc":"各個反光面對應相同光源，背景沒有整體被壓暗，陰影與地面方向一致。"},{"group":"c","num":"C06","id":"scene-composite","title":"置景合成 · 添加環境物品","ev":"示範","time":"31:15–35:30","refs":"原照，可加環境參考","example":"背景疏密交錯的竹林，中景矮灌木，近地石板、散落竹葉和少量積水","doit":"保留原人物在畫面中的位置、大小、動作、衣服及道具。在原場地加入◆。沿既有消失點和鏡頭高度排布前中遠景，讓地面材質、投影、濕面倒影、景深及光向配合原照。若附圖 2，只參考環境。","mask":"保護整個人物、現有特效與接觸點。只選需要置景的環境，不自動換掉整個背景。","qc":"原建築或地面關係仍成立。檢查腳底、倒影、遮擋和主角在畫面中的位置。"},{"group":"c","num":"C06","id":"stage-base","title":"置景合成 · 地台","ev":"選單","time":"31:19","refs":"原照","example":"腳下多層石質圓台，邊緣有細窄金屬包邊","doit":"在人物下方加入◆。以原腳底為受力點，按相機俯仰決定頂面的橢圓透視、台側厚度與投影，保持原人物的身高、站姿及原有場景。","mask":"圈入地面、鞋底周圍和投影。保留鞋的原形，不憑空補畫裁出框外的腳。","qc":"左右受力合理，鞋底貼地，台面前後高低與地面消失點一致。"},{"group":"c","num":"C06","id":"figure-base","title":"置景合成 · 手辦台","ev":"選單","time":"31:19","refs":"原照","example":"角色主題的半透明壓克力手辦展示底座，飾以低調幾何刻紋","doit":"在人物腳下設計◆。按腳掌大小、鏡頭透視和人物重心決定直徑，表現邊緣折射、細微反光、材質厚度及接觸陰影。保留真人皮膚與服裝原貌，展示底座以外維持原照。","mask":"在有腳底或明確承托面的位置生成底座，排除臉、衣服和鞋面。","qc":"檢查圓台透視、相對尺寸與懸浮感，人物仍是原來的實拍質感。"},{"group":"u","num":"U01","id":"clean-image","title":"洗圖","ev":"選單","time":"45:11","refs":"原照","example":"暗部色塊、JPEG 方格及輪廓附近的壓縮振鈴","doit":"保守清理◆，維持原圖尺寸和構圖。保留自然底噪、毛孔、假髮細絲、眼線、布紋與所有真實字樣。不要自行補畫五官、改色、變更造型或改變背景景深。","mask":"按原始檔判斷壓縮與失焦。大面積先全圖輕修，字樣、眼周和髮絲局部減弱。","qc":"對照原尺寸，確認沒有蠟面、雙邊、假字或過度銳化。原有署名完整。"},{"group":"u","num":"U02","id":"detail-upscale","title":"細節還原放大","ev":"選單","time":"45:11","refs":"原照，可加同款細節參考","example":"按原來長寬各放大兩倍，優先保留眼妝、假髮細絲和衣服縫線","doit":"◆。固定原比例、構圖和所有幾何關係。只在有依據的地方補足微紋理。若有圖 2，只按同一物件的清晰局部作參考。模糊的字、未知圖案與面部特徵維持原樣，避免虛構。","mask":"使用最高質量來源，先定長邊或倍率。若分塊，包含交疊邊界，重要五官和連續紋章盡量完整落在一塊。","qc":"讀取輸出的實際像素尺寸，縮回原尺寸比較五官，放大檢查接縫和假細節。"},{"group":"b","num":"B01","id":"white-balance","title":"白平衡","ev":"延伸","time":"19:30","refs":"原照","example":"減少展場綠色燈光造成的偏色，保留原有暖色氣氛","doit":"只做白平衡修正，◆。以同一光線下可信的中性物件為基準，保留自然膚色、假髮和服裝的標誌色。不要改動形狀、文字、妝容和細節。","mask":"混合光源時分區處理。避免把本身染色、反光或過曝的白布當成中性基準。","qc":"比對中性灰、膚色和角色標誌色。陰影裡仍保留合理環境色。"},{"group":"b","num":"B02","id":"tone-recovery","title":"曝光與明暗","ev":"延伸","time":"45:09","refs":"原照","example":"壓低衣袖的過亮高光並稍微提亮臉部背光暗位","doit":"只調整明暗，◆。以平滑曲線保留正常對比、膚色、衣服紋理與暗部層次。不要將剪裁掉的資訊描成新花紋。保持其餘像素結構不變。","mask":"按亮度分開選高光和陰影，避免髮絲和人物輪廓出現光圈。","qc":"檢查直方圖兩端、暗部色噪及高光紋理。全白無資料的部分不宣稱修回原始細節。"},{"group":"b","num":"B03","id":"colour-match","title":"參考調色","ev":"延伸","time":"45:09","refs":"原照＋色調參考","example":"背景的冷暖和明暗對比，保留主角膚色及假髮金黃色","doit":"圖 2 只提供調色方向。讓圖 1 配合圖 2 的◆。維持原照人物、取景、光源、面部和全部細節，不轉移參考的構圖、服裝或人物。","mask":"先比對黑白點與中間調，再調整冷暖和局部飽和度。保護膚色與角色代表色。","qc":"看兩張照片放在一起的色調，再與原圖比對臉、服裝和文字。"},{"group":"b","num":"B04","id":"edge-repair","title":"選區回貼與接縫修補","ev":"延伸","time":"05:15、27:40、39:10","refs":"候選或合成稿＋未修原照","example":"左肩髮束外側殘留的一小段淺色光邊","doit":"圖 1 是待修的候選或合成稿，圖 2 是原照。只修◆。借用原照相鄰的色彩、底噪和光線，保留已正確的細節。只輸出同一構圖，避免擴大修補範圍。","mask":"已經有滿意的修正候選時，直接用原照作底回貼，無須再生成。只有接縫仍需補畫時才使用下列提示詞。","qc":"檢查 100% 與縮圖兩種大小。精確保留要求需再以原照為底合成，用差值核對遮罩外區域。"},{"group":"e","num":"E01","id":"energy-trail","title":"道具能量光軌","ev":"延伸","time":"45:09","refs":"原照","example":"從手杖頂端向畫面右上彎出一條窄金色光軌，在肩後淡出","doit":"◆。明亮的細核心外圍只帶薄薄光暈，附近金屬和髮絲只承接微量反光。讓手指、頭髮或前景物體按實際深度遮擋光軌，原道具、手勢和眼妝保持清晰。","mask":"用起點、方向、終點及前後關係描述路徑。只給發光和少量溢光留空間。","qc":"檢查光軌起點沒有斷開或穿過手掌，臉部沒有過曝。"},{"group":"e","num":"E02","id":"sparks","title":"火花與粒子","ev":"延伸","time":"45:09","refs":"原照","example":"從道具旁向畫面右上散開少量金色火星","doit":"◆。近源處稍密，遠處逐漸稀疏暗淡。粒子的大小、清晰度和短拖尾隨距離變化，保留大面積乾淨暗位。五官、徽章和服裝花紋不被遮住。","mask":"選取背景留白及光源周圍，排除雙眼和手部。","qc":"縮圖確認主角仍最突出。避免規律排列、重複星點或全圖泛光。"},{"group":"e","num":"E03","id":"mist","title":"分層薄霧","ev":"延伸","time":"45:09","refs":"原照","example":"在人物身後和遠景之間鋪一層低矮的冷灰薄霧","doit":"◆。霧量按深度和風向漸變，沿地面起伏，越遠對比越低，保留前景清晰度和接地陰影。不要加整幅白色濾鏡。","mask":"按前、中、遠景分層，保護臉和道具輪廓，讓霧從合理的空隙穿過。","qc":"檢查景深與能見度是否一致，輪廓沒有硬切，近景黑位仍有層次。"},{"group":"e","num":"E04","id":"wind-debris","title":"落葉與風中碎片","ev":"延伸","time":"45:09","refs":"原照","example":"在人物身側加幾片被風吹向畫面左上方的紅楓葉","doit":"◆。讓近處少量物件失焦，主焦面葉脈清楚，遠處更小。順著現有髮尾和衣襬的風向安排旋轉、運動模糊與前後遮擋，避開臉和手。","mask":"先確定風向，安排近中遠三個深度。只選需要添加物件的空隙。","qc":"確認每片葉子有合理大小和透視，沒有相同形狀重複蓋在五官上。"},{"group":"e","num":"E05","id":"rain","title":"逆光雨絲","ev":"延伸","time":"45:09","refs":"原照","example":"在背光處加稀疏細雨，從右上斜向左下","doit":"◆。只讓雨絲在亮處短暫可見，按景深分配粗細與虛實。保留原造型、臉、衣物覆蓋與道具，不自行改為濕衣或更換整個場景。","mask":"選取背景和少量前景空隙，光源附近可稍密。","qc":"雨線方向和快門感一致，沒有在人物輪廓突然切斷，五官與造型清楚。"},{"group":"e","num":"E06","id":"stellar-warp","title":"開拓者 · 星軌躍遷","ev":"新作","time":"README","refs":"手持道具的原照","example":"讓琥珀色星軌沿黑金球棒滑向棒端，再從人物身後彎向遠方的列車","doit":"◆。光線沿道具原本的金屬紋路行進，在末端散成少量金色碎光，延伸為兩條漸細的平行弧線。保留手指和棒身的遮擋關係。臉和眼睛前方留白，近處金屬及髮絲只接收微弱的暖色反光。","mask":"先指定光軌的起點、道具端點和背景消失點，保護五官、手套及服裝細節。若要重做場景，可先用 F11 更換背景。","qc":"放大檢查球棒是否筆直、握持有沒有改變、光軌是否在棒端連接。星屑避開臉，遠景亮度低於主角。"}]}</script><script>'use strict';
+const {groups,ops}=JSON.parse(document.getElementById('recipes').textContent);
+const $=id=>document.getElementById(id);
+const findOp=id=>ops.find(o=>o.id===id);
+const category=k=>groups.find(g=>g.key===k);
+const entries=[['all','全部功能'],['favs','我的收藏'],...groups.map(g=>[g.key,g.title])];
+const favName='cosplay-lab-star-v1',drafts=new Map();
+let active=findOp(location.hash.slice(1))||ops[0],tab='all',format='plain',favourites=new Set(),temporary=false;
+try{const ids=JSON.parse(localStorage.getItem(favName)||'[]');if(Array.isArray(ids))favourites=new Set(ids.filter(findOp))}catch{temporary=true}
+const labels={示範:'操作示範',選單:'選單可見',推定:'名稱或用途推定',延伸:'延伸配方',新作:'套件新作'};
+const suffix=s=>/[。！？.!?]$/.test(s)?s:s+'。';
+const isAsset=o=>o.num==='C03'&&o.id!=='extract-environment';
+const isMotion=o=>['cloth-motion','wig-motion'].includes(o.id);
+const isPaint=o=>['heavy-paint','quick-cos-paint'].includes(o.id);
+const isLayer=o=>o.group==='e'&&$('fx').value==='layer';
+const isPaste=o=>o.id==='edge-repair'&&$('mode').value==='mask';
+const star=()=>favourites.has(active.id);
+const controls=['target','extra','motion','direction','paint','fx','mode'];
+const readControls=()=>Object.fromEntries(controls.map(id=>[id,$(id).value]));
+function addButton(el,label,click){
+  const button=document.createElement('button');button.type='button';
+  button.textContent=label;button.addEventListener('click',click);el.append(button);return button;
+}
+for(const [k,t] of entries){
+  const b=addButton($('cats'),t,()=>{tab=k;drawList(true)});b.dataset.cat=k;
+}
+function drawList(reset=false){
+  for(const b of $('cats').children)b.setAttribute('aria-pressed',String(b.dataset.cat===tab));
+  const q=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results=ops.filter(o=>{
+    if(tab==='favs'?!favourites.has(o.id):tab!=='all'&&o.group!==tab)return false;
+    const words=[o.title,o.id,o.example,o.num,o.id==='stellar-warp'?'HSR 開拓者 穹 星穹鐵道 Caelus Trailblazer 星核':'',category(o.group).title,o.refs,o.doit].join(' ').toLowerCase();
+    return q.every(w=>words.includes(w));
+  });
+  const nav=$('catalogue');nav.replaceChildren();
+  $('count').textContent=results.length+' / '+ops.length+' 份配方';
+  $('clear').disabled=!q.length&&tab==='all';
+  if(!results.length){
+    const msg=document.createElement('div');msg.className='empty small';
+    msg.textContent=tab==='favs'&&!favourites.size?'還沒有收藏。選一份配方後按「☆ 收藏」。':'找不到配方。可清除篩選或試試較短的關鍵詞。';
+    nav.append(msg);
+  }
+  for(const o of results){
+    const pos=ops.indexOf(o)+1;
+    const b=addButton(nav,'',()=>selectOp(o,true));
+    b.className='row';b.dataset.id=o.id;b.setAttribute('aria-current',String(o.id===active.id));
+    const num=document.createElement('span');num.className='index';num.textContent=String(pos).padStart(2,'0');b.append(num);
+    const name=document.createElement('span');name.textContent=o.title;b.append(name);
+    if(favourites.has(o.id)){const icon=document.createElement('span');icon.className='faved';icon.textContent='★';icon.setAttribute('aria-label','已收藏');b.append(icon)}
+  }
+  if(reset)nav.scrollTop=0;
+}
+function toggleMenu(show){
+  $('sidebar').classList.toggle('closed',!show);$('browse').setAttribute('aria-expanded',String(show));
+  $('browse').textContent=show?'收起修圖功能':'選擇修圖功能 · '+ops.length+' 份配方';
+}
+function starLabel(){
+  $('star').setAttribute('aria-pressed',String(star()));
+  $('star').textContent=star()?'★ 已收藏':'☆ 收藏';
+  $('message').textContent=temporary?'收藏只在本次開啟時有效。':'';
+}
+function selectOp(o,user=false){
+  if(user)drafts.set(active.id,readControls());
+  active=o;
+  const g=category(o.group),draft=drafts.get(o.id)||{};
+  for(const id of controls)$(id).value=draft[id]??(id==='target'?o.example:id==='extra'?'':$(id).options[0].value);
+  $('key').textContent=o.num;$('kind').textContent=g.title;
+  $('serial').textContent='配方 '+String(ops.indexOf(o)+1).padStart(2,'0')+' / '+ops.length;
+  $('title').textContent=o.title;
+  $('source').textContent=labels[o.ev];$('source').className=o.ev==='示範'?'tag demo':'tag';
+  $('time').textContent=o.ev==='新作'?'README 示範':(o.ev==='延伸'?'相關畫面 ':'影片 ')+o.time;
+  $('qc').textContent=o.qc;$('mask').textContent=o.mask;
+
+  const visible={motion:isMotion(o),paint:isPaint(o),direction:isMotion(o),fx:o.group==='e',frame:o.id==='edge-repair'};
+  Object.entries(visible).forEach(([name,on])=>$(name+'Wrap').hidden=!on);
+  $('options').hidden=!Object.values(visible).some(Boolean);
+  $('targetHint').textContent=isMotion(o)?'先選飄向會更新方向範例，之後可自由改寫。':'可直接改寫範例。方向以畫面左右為準。';
+  for(const b of $('catalogue').querySelectorAll('.row'))b.setAttribute('aria-current',String(b.dataset.id===o.id));
+  starLabel();render();toggleMenu(false);
+  if(user){
+    try{history.replaceState(null,'','#'+o.id)}catch{}
+    if(matchMedia('(max-width:670px)').matches)$('title').focus();
+  }
+}
+function setDirection(){
+  const d=$('direction').value;
+  if(!d)return;
+  const text=d==='自然'?'順現有風向自然飄起':'向畫面'+d+'側揚起';
+  $('target').value=active.id==='cloth-motion'?'讓披風從肩扣'+text+'，末端自然下垂':'讓肩後長髮'+text+'，髮尾略微向下';
+}
+const hosts={codex:{label:'Codex',prefix:'$'},antigravity:{label:'Antigravity',prefix:'/'}};
+function compose(o){
+  const raw=$('target').value.trim().replace(/[。；，,]+$/u,'');
+  if(!raw)return '';
+  const guide=isMotion(o)&&$('motion').value==='guide';
+  const note=$('extra').value.trim();
+  const lines=[];
+  if(hosts[format])lines.push(hosts[format].prefix+category(o.group).name+' 使用「'+o.title+'」 ('+o.id+')。');
+  if(isPaste(o)){
+    lines.push('以未修原照作鎖定底層，將已修候選對位到原有尺寸。保留原照全幅像素位置。');
+    lines.push('只在以下範圍顯露候選的修正，限於'+suffix(raw)+'用全黑圖層遮罩，在目標內以柔邊白筆顯露。不要重新生成整張照片。');
+    lines.push('以無損 PNG 另存。核對遮罩外與原照逐通道差值為零，若沒有完成核對請說明。');
+  }else{
+    if(isAsset(o))lines.push('以圖 1 作素材來源，交付單一透明 PNG。');
+    else if(o.id==='depth-map')lines.push('依照圖 1 的視角及構圖。');
+    else if(isLayer(o))lines.push('圖 1 只作構圖定位。製作與原畫布對齊的透明特效層。');
+    else if(o.id==='extract-environment')lines.push('以圖 1 作空景重建。');
+    else lines.push('以圖 1 為底圖，輸出一張寫實的 Cosplay 修圖。');
+    if(guide)lines.push('圖 2 是同構圖引導線稿。只借線條表示的飄動路徑，移除線條本身。');
+    let phrase=o.doit.split('◆').join(raw);
+    if(isMotion(o))phrase=phrase.replace('若附圖 2，僅沿引導線路徑調整衣料，成圖去除引導線。','');
+    lines.push(phrase);
+    if(isPaint(o)&&$('paint').value)lines.push($('paint').value);
+    if(isLayer(o))lines.push('僅交付原畫布位置的特效本身，不含原照、人物、道具、背景或棋盤格。使用真正透明 PNG，未覆蓋處為全透明。');
+    else if(!isAsset(o)&&!['depth-map','extract-environment'].includes(o.id)){
+      lines.push('除上述變更外，保持原照片中未指定的人物特徵、服裝、道具及構圖。不要新增字幕、邊框或拼圖。');
+    }
+  }
+  if(note)lines.push(suffix(note));
+  if(hosts[format])lines.push('另存新檔，完成後核對結果。'+o.qc);
+  return lines.join('\n\n');
+}
+function render(){
+  const p=isPaste(active),host=hosts[format],guide=isMotion(active)&&$('motion').value==='guide';
+  $('ref').textContent=p?'原照＋已修候選，原照放在底層':guide?'圖 1 原照＋圖 2 同尺寸引導圖':active.refs;
+  $('skill').textContent=host?host.prefix+category(active.group).name:active.id;
+  $('outLabel').textContent=host?host.label+' 指令':p?'回貼步驟':'提示詞';
+  for(const id of ['plain',...Object.keys(hosts)])$(id).setAttribute('aria-pressed',String(id===format));
+  $('copy').textContent='複製'+(host?' ':'')+$('outLabel').textContent;
+  $('out').value=compose(active);
+  $('hint').textContent=host?'將指令和素材交給已安裝這個技能的 '+host.label+'。':p?'已有修好的候選時，直接用下方的局部回貼工具。':isAsset(active)||isLayer(active)?'請在支援透明輸出的模型中選擇透明背景，下載後檢查透明通道。':'按素材順序附圖，貼入圖像模型的編輯模式。可用選區時，先圈選要改動的位置。';
+  $('copy').disabled=!$('out').value;
+  $('status').textContent=$('out').value?'':'請填寫修改內容，或按「還原範例」。';
+}
+$('star').onclick=()=>{
+  if(star())favourites.delete(active.id);else favourites.add(active.id);
+  try{localStorage.setItem(favName,JSON.stringify([...favourites]))}catch{temporary=true}
+  starLabel();drawList();
+};
+$('browse').onclick=()=>toggleMenu($('sidebar').classList.contains('closed'));
+$('clear').onclick=()=>{tab='all';$('search').value='';drawList(true);$('search').focus()};
+$('search').oninput=()=>drawList(true);
+$('reset').onclick=()=>{$('target').value=active.example;$('direction').value='';render()};
+for(const id of controls)$(id).oninput=()=>{if(id==='direction')setDirection();if(id==='target')$('direction').value='';render()};
+for(const id of ['plain',...Object.keys(hosts)])$(id).onclick=()=>{format=id;render()};
+$('copy').onclick=async()=>{
+  const content=$('out').value;
+  if(!content)return;
+  let ok=false;
+  try{await navigator.clipboard.writeText(content);ok=true}catch{
+    if(content!==$('out').value)return;
+    $('out').focus();$('out').select();
+    try{ok=document.execCommand('copy')}catch{}
+  }
+  if(content===$('out').value)$('status').textContent=ok?'已複製，可貼到目標工具。':'已選取文字。請按 Ctrl+C 或長按複製。';
+};
+$('demo').onclick=()=>{
+  tab='e';$('search').value='';drawList(true);selectOp(findOp('stellar-warp'),true);
+  $('title').focus();$('title').scrollIntoView({block:'center'});
+};
+drawList();selectOp(active);
+const current=$('catalogue').querySelector('[aria-current=true]');
+if(current&&current.offsetTop>$('catalogue').clientHeight)$('catalogue').scrollTop=Math.max(0,current.offsetTop-230);
+</script></body></html>

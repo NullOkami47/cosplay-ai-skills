@@ -1,0 +1,26 @@
+# Keep local editing sessions and original photographs out of Git.
+/試修/
+/private/
+/output/
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.tif
+*.tiff
+*.psd
+*.psb
+*.cr2
+*.cr3
+*.arw
+*.dng
+*.nef
+*.mp4
+*.zip
+*.bak
+.DS_Store
+Thumbs.db
+.env
+.env.*
+/.playwright-cli/

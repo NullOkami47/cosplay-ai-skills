@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 畫面調整"
+  short_description: "清理路人、轉換背景、擴圖、改變動作或打光，保持鏡頭與透視。"
+  default_prompt: "用 $cosplay-frame-edit 移除畫面邊緣的路人，接回地磚線條，保留主角。"

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>局部回貼 ｜ Cosplay 修圖室</title><style>*{box-sizing:border-box}
+:root{font-family:"Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color-scheme:light;--paper:#f6f5f0;--page:#fffefa;--ink:#152d2c;--muted:#506765;--teal:#11665a;--deep:#103e3b;--line:#d6ded8;--pale:#e4eee7;--accent:#963c23;--chalk:#eaf7f1;--focus:#c45a2a}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.62;margin:0}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}button,select{cursor:pointer}button{background:none;border:0;font-weight:600;border-radius:5px;padding:8px 12px}button:hover:not(:disabled){background-color:var(--pale);color:var(--deep)}button:disabled{cursor:default;opacity:.65}a{color:var(--teal);text-underline-offset:4px}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:1.15rem;letter-spacing:.03em}h2{font-size:1.65rem;line-height:1.38;letter-spacing:-.02em}h3{font-size:1rem}.small,small{color:var(--muted);font-size:.86rem}code,.index,.brand,.step{font-family:Consolas,"Cascadia Mono",monospace;font-size:.85rem;letter-spacing:.04em}code{overflow-wrap:anywhere}header{background:var(--deep);color:#fff}header>div{max-width:1500px;margin:auto;padding:16px 28px;display:flex;align-items:center;gap:16px}.mark{width:36px;flex:none;color:#fff0c7}.brand{font-size:.76rem;color:#b9ddd2;letter-spacing:.14em}.top-right{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.89rem}.top-right a{color:#eaf9f2}.offline{color:#c6e2d9;white-space:nowrap}.offline::before{content:"";display:inline-block;background:#bdd579;width:8px;height:8px;border-radius:50%;margin-right:7px}
+main{max-width:1500px;margin:0 auto;padding:20px 28px 30px}
+.intro{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px}
+.panel{border:1px solid var(--line);background:var(--page);border-radius:8px;padding:16px;min-width:0}
+input[type=file]{width:100%;display:block;font-size:.83rem;margin-block:6px 2px}
+input::file-selector-button{border-radius:4px;border:1px solid var(--line);background:var(--pale);color:var(--deep);font:inherit;padding:7px;cursor:pointer}
+.step{color:var(--accent);margin-right:8px}label{font-size:.92rem;font-weight:bold;display:block}
+.info{color:var(--muted);margin-bottom:13px;font-size:.84rem;overflow-wrap:anywhere}
+#warning{color:var(--accent);font-size:.88rem}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+.zone{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+button,select,input[type=number]{border:1px solid #afc3b9;font-size:.9rem;padding:7px 9px}
+select,input[type=number]{border-radius:5px;background:var(--page)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0 14px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+output{font-family:Consolas,monospace;color:var(--teal)}
+.tools{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tools button{flex:auto;padding:7px 5px}
+.reset{font-size:.82rem;color:var(--teal);border:0;padding:0 4px}
+.pair{display:flex;gap:8px;margin-top:10px}
+.pair label{flex:1;min-width:0}.pair input{width:100%;margin-top:3px}
+summary{cursor:pointer;font-size:.92rem;font-weight:bold}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions button{padding:9px 14px}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.preview{min-width:0;align-self:start}
+.viewer{background:#152e2e;border-radius:8px;overflow:hidden}
+.toolbar{display:flex;gap:8px;align-items:center;color:#e9fff7;background:var(--deep);padding:12px;flex-wrap:wrap}
+.toolbar label{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.toolbar select{background:#123533;color:white;border-color:#81a49d}.toolbar button{color:#fff;border-color:#81a49d}
+.toolbar #coords{font-family:Consolas,monospace;color:#b4dbd0;font-size:.85rem;margin-left:auto}
+.stage{height:clamp(370px,calc(100dvh - 350px),800px);position:relative;display:grid;place-items:center;overflow:hidden}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}
+canvas:focus-visible{outline:3px solid #e5eda5;outline-offset:-3px}
+#empty{color:#b7d6ce;position:relative;pointer-events:none;padding:20px 24px;text-align:center;font-size:.95rem}
+#empty b{display:block;font-size:1.2rem;color:#f0faf6;margin-bottom:6px}
+.status{padding:12px 0;min-height:50px;font-size:.92rem;color:var(--teal);font-weight:bold}
+.status.fault{color:var(--accent)}.help{border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.help p,.help li{font-size:.9rem;color:var(--muted);margin:7px 0}
+#exportLinks a{display:inline-block;margin:0 10px 8px 0;font-size:.9rem}
+.foot{margin-top:16px;font-size:.86rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:1060px){main{padding:16px}.layout{grid-template-columns:242px minmax(0,1fr);gap:12px}.panel{padding:12px}.offline{display:none}.stage{height:500px}.toolbar{padding:10px}}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}.panel,.preview{width:100%}.stage{height:clamp(300px,57dvh,600px)}.guide{display:none}.top-right{font-size:.84rem}.intro p{font-size:.95rem}header>div{padding:12px 16px;gap:9px}.mark{width:26px}.brand{font-size:.64rem}h1{font-size:1rem}.toolbar #coords{display:none}.sources{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sources>div{min-width:0}.info{margin-bottom:5px}.zone{margin-top:6px;padding-top:8px}input[type=range]{margin:7px 0}.toolbar label{font-size:.82rem}.toolbar select{padding:7px}.preview{scroll-margin-top:10px}.help{margin-top:4px}main{padding:12px}.actions button{flex:auto}.intro{gap:10px}}
+@media(max-width:420px){.sources{display:block}.mark{display:none}.toolbar{gap:5px}.toolbar label{gap:3px}.toolbar button,.toolbar select{font-size:.83rem}.top-right{font-size:.75rem}.frame{padding-inline:8px}}
+</style></head><body>
+<noscript>這個離線工具需要啟用 JavaScript。</noscript>
+<header><div><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.15" aria-hidden="true"><circle cx="20" cy="20" r="17.8"/><path d="m10 5 15 8.7M3 23 18 14M16 37v-17M30 35l-15-8.7M37 17l-15 9M24 3v17"/></svg><div><div class="brand">COSPLAY / PHOTO LAB</div><h1>局部回貼</h1></div><div class="top-right"><span class="offline">離線使用</span></div></div></header><main>
+<div class="intro"><p>載入原照與 AI 修圖，在要保留的修改上刷白。黑色區域沿用原照。</p>
+<div class="actions"><button id="saveMask" disabled>匯出黑白遮罩</button><button id="save" class="primary" disabled>匯出合成 PNG</button></div></div>
+<div class="layout">
+<div class="panel"><div class="sources">
+<div><label for="base"><span class="step">01</span>原照 · 底層</label><input type="file" id="base" accept="image/png,image/jpeg,image/webp"><div class="info" id="baseInfo">JPG、PNG 或 WebP</div></div>
+<div><label for="layer"><span class="step">02</span>AI 修圖 · 上層</label><input type="file" id="layer" accept="image/png,image/jpeg,image/webp"><div class="info" id="layerInfo">同構圖的修圖效果</div></div>
+</div><p id="warning" role="status"></p>
+<fieldset disabled id="fields">
+<div class="zone">
+<div class="tools" role="group" aria-label="工具"><button id="show" aria-pressed="true">刷出修圖</button><button id="hide" aria-pressed="false">還原原照</button><button id="pan" aria-pressed="false">移動畫面</button></div>
+<div class="ctrl"><label for="brush">筆刷直徑</label><output id="brushValue" for="brush">40 px</output></div>
+<input id="brush" type="range" min="1" max="400" value="40">
+<div class="ctrl"><label for="feather">柔邊比例</label><output id="featherValue" for="feather">50%</output></div>
+<input id="feather" type="range" min="0" max="100" value="50">
+<div class="ctrl"><label for="mix">修圖不透明度</label><output id="mixValue" for="mix">100%</output></div>
+<input id="mix" type="range" min="1" max="100" value="100">
+<div class="tools"><button id="undo">復原</button><button id="redo">重做</button><button id="clear">全黑</button><button id="fill">全白</button></div>
+</div>
+<details id="align" class="zone"><summary>上層位置與大小</summary>
+<p class="small">以中心等比縮放，位移按原照像素計算。向右及向下為正。</p>
+<div class="pair"><label>水平 X<input id="dx" type="number" value="0" step="1"></label><label>垂直 Y<input id="dy" type="number" value="0" step="1"></label></div>
+<div class="pair"><label>相對大小 %<input id="scale" type="number" value="100" step="0.1" min="1" max="1000"></label><button id="resetPos" class="reset">重設對位</button></div>
+</details>
+</fieldset>
+</div>
+<section class="preview" aria-label="預覽和結果"><div class="viewer"><div class="toolbar">
+<label>預覽<select id="view"><option value="result">合成圖</option><option value="original">原照</option><option value="layer">修圖</option><option value="align">半透明對位</option><option value="mask">黑白遮罩</option></select></label>
+<label>縮放<select id="zoom"><option value="1">適合視窗</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select></label>
+<button id="centre">置中</button><span id="coords"></span></div>
+<div class="stage"><canvas id="surface" tabindex="0" aria-label="筆刷預覽畫布。方向鍵移動游標，空白鍵落筆，Shift 加速。"></canvas><div id="empty"><b>局部回貼</b>先選兩張圖片，這裡就會顯示原照。<br>圖片只由此瀏覽器在本機處理。</div></div>
+</div>
+<p id="status" role="status" class="status">使用同一構圖的照片，修圖可以比原照小。</p>
+<div id="exportLinks"></div>
+<details class="help"><summary>如何對位、上遮罩和檢查？</summary>
+<ol><li>用「半透明對位」看眼角、鼻翼和衣領有沒有重影。若生成圖有位移，在「上層位置與大小」微調。嚴重變形請換另一個候選。</li>
+<li>切回「合成圖」。預設遮罩全黑。點「刷出修圖」露出修好的部位，用「還原原照」收回越界部分。要換背景可先按「全白」，再擦回人物。動作可以復原。</li>
+<li>放大後可選「移動畫面」，或按住 Shift 拖動。鍵盤使用者可在畫布以方向鍵移動、Shift 加速、空白鍵落筆。Ctrl+Z 復原，Ctrl+Shift+Z 重做。</li>
+<li>黑白遮罩按原照尺寸輸出，白色代表露出修圖，灰色代表部分混合。圖層不透明度獨立設定。合成圖使用原照尺寸和瀏覽器解碼後的 sRGB 像素。匯出時逐行檢查遮罩外的像素。</li></ol>
+<p>工具可處理一般 sRGB 照片。瀏覽器解碼與重新輸出會影響色彩描述檔、透明邊緣及中繼資料。印刷用廣色域、RAW、16 位元或分層檔請使用支援相應格式的編輯器。超大圖片受裝置記憶體限制。</p></details>
+</section></div>
+<p class="foot">所有筆觸只存放在這個分頁。換圖、重新整理或離開前請先匯出。</p>
+</main><script>'use strict';
+const $=id=>document.getElementById(id),canvas=$('surface'),ctx=canvas.getContext('2d');
+const newCanvas=(w=1,h=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const overlay=newCanvas(),mask=newCanvas();
+const inputs={base:null,layer:null},loadNo={base:0,layer:0},urls={};
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+let W=0,H=0,centre=[0,0],tool='show',pointer=null,drag=null,strokes=[],pos=0,busy=false,queued=false,loading=0;
+const ready=()=>!!(inputs.base&&inputs.layer&&!loading);
+const status=(t,bad=false)=>{$('status').textContent=t;$('status').classList.toggle('fault',bad)};
+const pointVal=(id,v)=>Number.isFinite($(id).valueAsNumber)?$(id).valueAsNumber:v;
+function controls(){
+  const blocked=!ready()||busy;
+  $('fields').disabled=blocked;
+  $('base').disabled=$('layer').disabled=busy;
+  $('undo').disabled=!pos;$('redo').disabled=pos>=strokes.length;
+  $('save').disabled=$('saveMask').disabled=blocked||!pos;
+  for(const k of ['brush','feather','mix'])$(k+'Value').textContent=$(k).value+(k==='brush'?' px':'%');
+  for(const k of ['show','hide','pan'])$(k).setAttribute('aria-pressed',String(k===tool));
+  canvas.style.cursor=tool==='pan'?'grab':'crosshair';
+  queue();
+}
+function resetAlign(){$('dx').value='0';$('dy').value='0';$('scale').value='100'}
+function centreOnPhoto(){centre=[W/2,H/2];pointer=null;queue()}
+function clearLinks(){
+  for(const k of Object.keys(urls)){URL.revokeObjectURL(urls[k]);delete urls[k]}
+  $('exportLinks').replaceChildren();
+}
+async function loadFile(id){
+  const input=$(id),file=input.files[0];
+  if(!file||busy)return;
+  if(pos&&!confirm('換圖會清除這次的筆觸。確定更換圖片嗎？')){input.value='';return}
+  const seq=++loadNo[id];
+  input.value='';loading++;controls();
+  const url=URL.createObjectURL(file);
+  try{
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)&&!(/\.(jpe?g|png|webp)$/i.test(file.name)&&!file.type))throw Error('請選擇 JPG、PNG 或 WebP。');
+    const im=new Image();
+    im.src=url;await im.decode();
+    if(seq!==loadNo[id])return;
+    if(!im.naturalWidth||!im.naturalHeight)throw Error();
+    inputs[id]=im;
+    $(id+'Info').textContent=file.name+' · '+im.naturalWidth+' × '+im.naturalHeight;
+    strokes=[];pos=0;drag=null;pointer=null;tool='show';clearLinks();resetAlign();
+    $('zoom').value='1';$('view').value='result';$('warning').textContent='';
+    if(inputs.base){
+      W=inputs.base.naturalWidth;H=inputs.base.naturalHeight;centreOnPhoto();
+      $('brush').max=Math.max(5,Math.ceil(Math.max(W,H)/2));
+      $('brush').value=Math.max(1,Math.round(Math.min(W,H)*0.055));
+    }
+    if(inputs.base&&inputs.layer){
+      const a=inputs.layer;
+      if(Math.abs((a.naturalWidth*H)/(a.naturalHeight*W)-1)>.003){
+        $('warning').textContent='兩圖比例不同。上層以完整顯示為準，請先對位，避免直接套用在裁切圖上。';
+        $('view').value='align';$('align').open=true;
+      }
+      status('已對齊畫布中央。先核對位置，再用「刷出修圖」選取部位。');
+    }else status('再選擇'+(inputs.base?' AI 修圖。':'原照。'));
+    $('empty').hidden=!!inputs.base;
+  }catch(e){status(e.message.startsWith('請')?e.message:'讀不到此圖。請改選有效的 JPG、PNG 或 WebP。',true)}
+  finally{URL.revokeObjectURL(url);loading--;controls()}
+}
+for(const k of ['base','layer'])$(k).addEventListener('change',()=>loadFile(k));
+function fit(){
+  const r=canvas.getBoundingClientRect(),s=Math.min(r.width/W,r.height/H)*Number($('zoom').value);
+  const x=r.width/2-centre[0]*s,y=r.height/2-centre[1]*s;
+  return {x,y,s,r};
+}
+function drawLayer(context){
+  const img=inputs.layer,scale=clamp(pointVal('scale',100),1,1000)/100;
+  const k=Math.min(W/img.naturalWidth,H/img.naturalHeight)*scale;
+  const w=k*img.naturalWidth,h=k*img.naturalHeight;
+  context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+  context.drawImage(img,(W-w)/2+pointVal('dx',0),(H-h)/2+pointVal('dy',0),w,h);
+}
+function paint(g,op){
+  if(op.kind==='clear'){g.clearRect(0,0,W,H);return}
+  if(op.kind==='fill'){g.fillStyle='white';g.fillRect(0,0,W,H);return}
+  const r=op.radius,pts=op.pts;
+  g.save();g.globalCompositeOperation=op.kind==='hide'?'destination-out':'source-over';
+  if(!op.soft){
+    g.strokeStyle=g.fillStyle='#fff';g.lineWidth=2*r;g.lineJoin=g.lineCap='round';
+    g.beginPath();
+    if(pts.length===1){g.arc(pts[0][0],pts[0][1],r,0,Math.PI*2);g.fill()}
+    else{g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)g.lineTo(...pts[i]);g.stroke()}
+  }else{
+    const dot=(x,y)=>{
+      const grad=g.createRadialGradient(x,y,0,x,y,r);
+      grad.addColorStop(0,'#fff');grad.addColorStop(1-op.soft,'#fff');grad.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=grad;g.fillRect(x-r,y-r,2*r,2*r);
+    };
+    dot(...pts[0]);
+    for(let i=1;i<pts.length;i++){
+      const [x,y]=pts[i-1],dx=pts[i][0]-x,dy=pts[i][1]-y;
+      const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(.7,r*.3)));
+      for(let j=1;j<=n;j++)dot(x+dx*j/n,y+dy*j/n);
+    }
+  }
+  g.restore();
+}
+function drawMask(c,transform,firstY=0,lastY=H){
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+  g.save();g.setTransform(...transform);g.beginPath();g.rect(0,0,W,H);g.clip();
+  for(let i=0;i<pos;i++){
+    const op=strokes[i];if(op.low>lastY||op.high<firstY)continue;
+    paint(g,op);
+  }
+  g.restore();
+}
+function preview(){
+  queued=false;
+  const r=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+  if(canvas.width!==w||canvas.height!==h){for(const c of [canvas,overlay,mask]){c.width=w;c.height=h}}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
+  if(!inputs.base)return;
+  const {x,y,s}=fit(),t=[s*dpr,0,0,s*dpr,x*dpr,y*dpr],v=$('view').value;
+  ctx.save();ctx.setTransform(...t);ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+  if(v==='mask'||v==='layer'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)}
+  else{ctx.imageSmoothingQuality='high';ctx.drawImage(inputs.base,0,0,W,H)}
+  if(inputs.layer){
+    if(v==='align'||v==='layer'){ctx.globalAlpha=v==='align'?.5:1;drawLayer(ctx)}
+    else if(v==='result'||v==='mask'){
+      drawMask(mask,t);
+      ctx.setTransform(1,0,0,1,0,0);
+      if(v==='mask')ctx.drawImage(mask,0,0);
+      else{
+        const g=overlay.getContext('2d');g.clearRect(0,0,w,h);
+        g.save();g.setTransform(...t);drawLayer(g);g.restore();
+        g.save();g.globalCompositeOperation='destination-in';g.drawImage(mask,0,0);g.restore();
+        ctx.globalAlpha=Number($('mix').value)/100;ctx.drawImage(overlay,0,0);
+      }
+    }
+  }
+  ctx.restore();
+  if(pointer&&tool!=='pan'&&ready()&&!busy){
+    ctx.save();ctx.setTransform(...t);ctx.beginPath();ctx.arc(...pointer,Number($('brush').value)/2,0,Math.PI*2);
+    ctx.lineWidth=3/s;ctx.strokeStyle='#153a38';ctx.stroke();ctx.lineWidth=1.5/s;ctx.strokeStyle=tool==='show'?'#faffb2':'#ffb892';ctx.stroke();ctx.restore();
+  }
+  $('coords').textContent=pointer?'X '+Math.round(pointer[0])+'  Y '+Math.round(pointer[1]):W+' × '+H;
+}
+function queue(){if(!queued){queued=true;requestAnimationFrame(preview)}}
+new ResizeObserver(queue).observe(canvas);
+function addOp(op){
+  strokes.splice(pos);strokes.push(op);pos++;
+  status('已記錄 '+pos+' 個操作。匯出會採用原照尺寸。');controls();
+}
+function newStroke(p){
+  if(!['mask','result'].includes($('view').value))$('view').value='result';
+  const radius=Number($('brush').value)/2;
+  addOp({kind:tool,radius,soft:Number($('feather').value)/100,pts:[p],low:p[1]-radius,high:p[1]+radius});
+}
+function pointerPos(e){
+  const {x,y,s,r}=fit();return [(e.clientX-r.left-x)/s,(e.clientY-r.top-y)/s];
+}
+function inside(p){return p[0]>=0&&p[1]>=0&&p[0]<W&&p[1]<H}
+function begin(e){
+  if(!ready()||busy||drag||e.button!==0)return;
+  const p=pointerPos(e),pan=tool==='pan'||e.shiftKey;
+  if(!inside(p)&&!pan)return;
+  canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,pan,x:e.clientX,y:e.clientY,origin:centre.slice()};pointer=p;
+  if(!pan)newStroke(p);
+}
+function moving(e){
+  if(!ready()||busy||drag&&e.pointerId!==drag.id)return;
+  const p=pointerPos(e);pointer=inside(p)?p:null;
+  if(drag){
+    if(drag.pan){
+      const s=fit().s;centre=[clamp(drag.origin[0]-(e.clientX-drag.x)/s,0,W),clamp(drag.origin[1]-(e.clientY-drag.y)/s,0,H)];
+    }else{
+      const op=strokes[pos-1];if(!op?.pts)return;
+      const last=op.pts.at(-1);
+      if(Math.hypot(last[0]-p[0],last[1]-p[1])>Math.max(.2,op.radius*.08)){
+        op.pts.push(p);op.low=Math.min(op.low,p[1]-op.radius);op.high=Math.max(op.high,p[1]+op.radius);
+      }
+    }
+  }
+  queue();
+}
+canvas.addEventListener('pointerdown',begin);
+canvas.addEventListener('pointermove',moving);
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{
+  if(drag?.id===e.pointerId){if(ev==='pointerup')moving(e);drag=null;queue()}
+});
+canvas.addEventListener('pointerleave',()=>{if(!drag){pointer=null;queue()}});
+canvas.addEventListener('keydown',e=>{
+  if(!ready()||busy||drag)return;
+  if(!pointer)pointer=centre.slice();
+  const m=e.shiftKey?10:1;
+  const delta={ArrowUp:[0,-m],ArrowDown:[0,m],ArrowLeft:[-m,0],ArrowRight:[m,0]}[e.key];
+  if(delta){e.preventDefault();pointer=[clamp(pointer[0]+delta[0],0,W-1),clamp(pointer[1]+delta[1],0,H-1)];if(tool==='pan')centre=pointer.slice();queue()}
+  else if(e.key===' '&&tool!=='pan'){e.preventDefault();newStroke(pointer.slice())}
+});
+for(const k of ['show','hide','pan'])$(k).onclick=()=>{tool=k;controls()};
+for(const k of ['clear','fill'])$(k).onclick=()=>{if(!drag){$('view').value='result';addOp({kind:k})}};
+function undo(n){
+  if(busy||drag||!ready())return;
+  pos=clamp(pos+n,0,strokes.length);status('已記錄 '+pos+' 個操作。');controls();
+}
+$('undo').onclick=()=>undo(-1);$('redo').onclick=()=>undo(1);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&e.target.tagName!=='INPUT'){e.preventDefault();undo(e.shiftKey?1:-1)}});
+for(const id of ['brush','mix','feather','view','zoom','dx','dy','scale'])$(id).addEventListener('input',()=>{if(id==='zoom'&&$('zoom').value==='1')centreOnPhoto();controls()});
+$('centre').onclick=centreOnPhoto;
+$('resetPos').onclick=()=>{resetAlign();queue()};
+function download(blob,token,name){
+  if(urls[token])URL.revokeObjectURL(urls[token]);
+  $('link-'+token)?.remove();
+  const link=document.createElement('a');
+  link.id='link-'+token;link.download=name;link.href=urls[token]=URL.createObjectURL(blob);
+  link.textContent='重新下載上次匯出的'+(token==='mask'?'遮罩':'合成圖');
+  $('exportLinks').append(link);link.click();
+}
+const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+function strip(ctx,image,y,h){ctx.clearRect(0,0,W,h);ctx.drawImage(image,0,y,W,h,0,0,W,h)}
+async function exportImage(onlyMask){
+  if(!ready()||!pos||busy||drag)return;
+  if(!onlyMask&&['dx','dy','scale'].some(k=>!$(k).checkValidity()||!$(k).value)){status('請檢查上層位置和大小。',true);$('align').open=true;return}
+  busy=true;controls();status('正在按原照解像度處理，請保留此分頁。');
+  const final=newCanvas(W,H),rows=Math.max(1,Math.min(H,Math.floor(1600000/W),320));
+  const matte=newCanvas(W,rows),tile=newCanvas(W,rows),original=newCanvas(W,rows);
+  let edited=0,checked=0;
+  try{
+    const d=final.getContext('2d',{willReadFrequently:true});
+    const t=tile.getContext('2d',{willReadFrequently:true}),m=matte.getContext('2d',{willReadFrequently:true});
+    const b=original.getContext('2d',{willReadFrequently:true});
+    if(!d||!b||!t||!m)throw Error('此裝置不能開啟這個大小的畫布。');
+    d.fillStyle='black';
+    if(onlyMask)d.fillRect(0,0,W,H);else d.drawImage(inputs.base,0,0,W,H);
+    let tic=performance.now();
+    for(let y=0;y<H;y+=rows){
+      const n=Math.min(rows,H-y);
+      drawMask(matte,[1,0,0,1,0,-y],y,y+n);
+      if(onlyMask)d.drawImage(matte,0,y);
+      else{
+        t.clearRect(0,0,W,rows);
+        t.save();t.translate(0,-y);drawLayer(t);t.restore();
+        t.save();t.globalCompositeOperation='destination-in';t.drawImage(matte,0,0);t.restore();
+        d.save();d.globalAlpha=Number($('mix').value)/100;d.drawImage(tile,0,y);d.restore();
+        const a=m.getImageData(0,0,W,n).data;
+        for(let i=3;i<a.length;i+=4)if(a[i])edited++;
+      }
+      if(performance.now()-tic>50){status('正在合成 '+Math.round((y+n)*100/H)+'%');await nextFrame();tic=performance.now()}
+    }
+    if(!onlyMask&&!edited)throw Error('目前遮罩全黑。先用「刷出修圖」選取需要修改的部位。');
+    const png=await new Promise(resolve=>final.toBlob(resolve,'image/png'));
+    if(!png)throw Error('未能建立 PNG。請檢查圖片尺寸與裝置可用記憶體。');
+    final.width=final.height=1;
+    if(!onlyMask){
+      status('正在重新讀取 PNG，核對遮罩外的像素。');await nextFrame();
+      const decoded=await createImageBitmap(png);
+      try{
+        if(decoded.width!==W||decoded.height!==H)throw Error('匯出尺寸與原照不一致，已停止下載。');
+        for(let y=0;y<H;y+=rows){
+          const n=Math.min(rows,H-y);
+          drawMask(matte,[1,0,0,1,0,-y],y,y+n);
+          strip(b,inputs.base,y,n);strip(t,decoded,y,n);
+          const a=m.getImageData(0,0,W,n).data,src=b.getImageData(0,0,W,n).data,out=t.getImageData(0,0,W,n).data;
+          for(let i=0;i<a.length;i+=4){
+            if(a[i+3])continue;
+            checked++;
+            if(src[i]!==out[i]||src[i+1]!==out[i+1]||src[i+2]!==out[i+2]||src[i+3]!==out[i+3])throw Error('遮罩外有像素差異。請使用標準 sRGB 原照或分層編輯器。已停止下載。');
+          }
+          if(performance.now()-tic>70){status('正在核對像素 '+Math.round((y+n)*100/H)+'%');await nextFrame();tic=performance.now()}
+        }
+      }finally{decoded.close()}
+      if(checked+edited!==W*H)throw Error('核對範圍改變，請再試一次。');
+    }
+    const fileTag='cosplay-'+(onlyMask?'mask-':'edit-')+W+'x'+H+'.png';
+    download(png,onlyMask?'mask':'edit',fileTag);
+    const label=onlyMask?'黑白遮罩已匯出。':checked?'合成已匯出。重新讀取 PNG 後，遮罩外 '+checked.toLocaleString()+' 個像素與瀏覽器解碼的原照一致。':'合成已匯出。遮罩覆蓋全圖，沒有區外像素可核對。';
+    status(W+' × '+H+'　'+label);
+  }catch(e){status(e.message||'匯出失敗。請使用較小的圖片再試。',true)}
+  finally{for(const c of [final,matte,tile,original])c.width=c.height=1;busy=false;controls()}
+}
+$('save').onclick=()=>exportImage(false);$('saveMask').onclick=()=>exportImage(true);
+controls();</script></body></html>

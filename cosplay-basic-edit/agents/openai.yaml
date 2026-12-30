@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 基礎功能"
+  short_description: "校正白平衡和曝光、修整選區接縫、調整色調，保護原有角色配色。"
+  default_prompt: "用 $cosplay-basic-edit 只校正膚色偏綠和高光，不重畫人物細節。"

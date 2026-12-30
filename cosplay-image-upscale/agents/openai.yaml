@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 圖像放大"
+  short_description: "洗圖去壓縮痕跡、保守放大和細節還原，核對像素尺寸與五官。"
+  default_prompt: "用 $cosplay-image-upscale 把原圖按比例放大兩倍，保留臉部和服裝上的細字。"

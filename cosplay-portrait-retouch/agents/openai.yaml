@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 人像功能"
+  short_description: "局部精修、厚塗、假髮飄動、服裝遷移和衣襬引導，保留本人特徵。"
+  default_prompt: "用 $cosplay-portrait-retouch 只輕修臉頰反光，保留妝容和膚質。"

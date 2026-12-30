@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 一鍵特效"
+  short_description: "為靜態 Cosplay 照片加粒子、能量光、霧、落葉或雨絲，控制前後遮擋。"
+  default_prompt: "用 $cosplay-photo-effects 由道具尖端往畫面右上加一道窄光軌，避開臉部。"

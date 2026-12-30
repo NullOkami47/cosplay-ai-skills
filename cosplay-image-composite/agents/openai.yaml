@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cosplay · 圖像合成"
+  short_description: "提取假髮與道具、平面素材寫實化、溶圖打光、竹林置景和地台合成。"
+  default_prompt: "用 $cosplay-image-composite 保持人物及動作，在背景加竹林、石板和積水，配合原光。"
